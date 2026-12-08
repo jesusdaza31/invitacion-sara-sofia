@@ -1,20 +1,20 @@
 :root {
-  --ivory: #fbf7f1;
-  --ivory-deep: #f2e9dc;
-  --card: #fffdf9;
-  --burgundy: #73182b;
-  --burgundy-deep: #510e1c;
-  --burgundy-tint: rgba(115, 24, 43, 0.08);
-  --burgundy-line: rgba(115, 24, 43, 0.22);
-  --gold: #c69f59;
-  --gold-soft: rgba(198, 159, 89, 0.28);
-  --pink-reserved: #f1bac6;
-  --pink-border: #d98296;
-  --ink: #5a1322;
-  --ink-muted: #7b4a54;
+  --ivory: #fff6f8;
+  --ivory-deep: #fce9ef;
+  --card: #fffbfc;
+  --burgundy: #c96885;
+  --burgundy-deep: #a54865;
+  --burgundy-tint: rgba(201, 104, 133, 0.12);
+  --burgundy-line: rgba(201, 104, 133, 0.28);
+  --gold: #d4a86a;
+  --gold-soft: rgba(212, 168, 106, 0.34);
+  --pink-reserved: #f4b9ca;
+  --pink-border: #df85a0;
+  --ink: #84364e;
+  --ink-muted: #9f6074;
   --wa: #25d366;
   --wa-dark: #1ba950;
-  --shadow-lg: 0 24px 60px rgba(81, 14, 28, 0.12);
+  --shadow-lg: 0 24px 60px rgba(165, 72, 101, 0.14);
 }
 
 *,
@@ -139,7 +139,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: radial-gradient(circle at 50% 35%, #661325 0%, #310710 100%);
+  background: radial-gradient(circle at 50% 35%, #dc839f 0%, #9f4360 100%);
   overflow: hidden;
   transition: opacity 0.8s ease, visibility 0.8s ease;
 }
@@ -356,7 +356,7 @@ body {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #9b263d 0%, #6d1426 65%, #490a17 100%);
+  background: radial-gradient(circle at 32% 30%, #e78da8 0%, #c45c7c 65%, #9b3f5b 100%);
   border: 2px solid rgba(217, 182, 114, 0.8);
   box-shadow: 0 10px 24px rgba(32, 4, 10, 0.45), inset 0 2px 5px rgba(255, 220, 220, 0.28);
 }
@@ -1032,6 +1032,49 @@ body {
   height: 11px;
   border-radius: 50%;
   display: inline-block;
+}
+
+/* =========================================
+   LLUVIA DE SOBRES
+========================================= */
+.gifts-section {
+  margin-bottom: 26px;
+}
+
+.gifts-card {
+  text-align: center;
+  padding: 22px 18px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffdfd 0%, #fdf0f4 100%);
+  border: 1px solid var(--burgundy-line);
+}
+
+.gifts-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--burgundy-tint);
+  color: var(--burgundy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gifts-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--burgundy);
+}
+
+.gifts-desc {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0 auto;
+  max-width: 340px;
 }
 
 /* =========================================
