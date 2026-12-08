@@ -4,9 +4,9 @@
   const STORAGE_KEY = "sara_sofia_xv_rsvp_v2";
 
   function resolveMaxGuests() {
-    const raw = new URLSearchParams(window.location.search).get("cupos");
-    if (raw === "2") return 2;
-    if (raw === "4") return 4;
+    const inv = new URLSearchParams(window.location.search).get("inv");
+    if (inv === "gala") return 2;
+    if (inv === "vip") return 4;
     return 1;
   }
   const MAX_GUESTS = resolveMaxGuests();
@@ -172,8 +172,11 @@
   }
 
   /* -----------------------------------------
-     1. 3D Envelope Opening & Scroll Reveal
+     1. 3D Envelope Opening & Dynamic Scroll
   ----------------------------------------- */
+  const scrollProgress = document.getElementById("scroll-progress");
+  const cornerOrnaments = document.querySelectorAll(".corner-ornament");
+
   function setupRevealObserver() {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -184,11 +187,31 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
     );
 
     revealSections.forEach((section) => observer.observe(section));
   }
+
+  let scrollTicking = false;
+  function handleDynamicScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+
+      const shift = Math.min(18, window.scrollY * 0.025);
+      cornerOrnaments.forEach((el, idx) => {
+        const dir = idx < 2 ? 1 : -1;
+        el.style.marginTop = `${dir * shift}px`;
+      });
+      scrollTicking = false;
+    });
+  }
+
+  window.addEventListener("scroll", handleDynamicScroll, { passive: true });
 
   function openInvitation() {
     if (envelope3d.classList.contains("opening")) return;
@@ -200,11 +223,9 @@
       envelopeOverlay.classList.add("is-open");
       document.body.style.overflow = "";
       if (musicBtn) musicBtn.classList.remove("hidden");
-      revealSections.forEach((sec, idx) => {
-        if (idx < 3) {
-          setTimeout(() => sec.classList.add("visible"), 110 * idx);
-        }
-      });
+      const hero = document.querySelector(".hero-arch");
+      if (hero) hero.classList.add("visible");
+      handleDynamicScroll();
     }, 880);
   }
 
