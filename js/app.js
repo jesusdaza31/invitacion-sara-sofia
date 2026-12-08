@@ -215,8 +215,8 @@
       "DTSTART:20261214T190000",
       "DTEND:20261215T010000",
       "SUMMARY:Mis XV - Sara Sofía",
-      "DESCRIPTION:Celebración de Mis XV años de Sara Sofía. Nota: El color rosado está reservado para la quinceañera.",
-      "LOCATION:Salón de Eventos Chon Cay",
+      "DESCRIPTION:Celebración de Mis XV años de Sara Sofía. Nota: El color rosado está reservado para la quinceañera. Mapa: https://maps.app.goo.gl/N6WHtiGMobuh66XS8",
+      "LOCATION:Salón de Eventos Chon Cay, San Juan del Cesar",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -282,7 +282,7 @@
       lines.push(`💌 *Mensaje:* ${data.note}`);
     }
 
-    lines.push("", "📅 Lunes 14 de Diciembre • 7:00 P.M. • Salón de Eventos Chon Cay");
+    lines.push("", "📅 Lunes 14 de Diciembre • 7:00 P.M. • Salón de Eventos Chon Cay (San Juan del Cesar)");
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
