@@ -3,6 +3,14 @@
   const EVENT_DATE_ISO = "2026-12-14T19:00:00-05:00";
   const STORAGE_KEY = "sara_sofia_xv_rsvp_v2";
 
+  function resolveMaxGuests() {
+    const raw = new URLSearchParams(window.location.search).get("cupos");
+    if (raw === "2") return 2;
+    if (raw === "4") return 4;
+    return 1;
+  }
+  const MAX_GUESTS = resolveMaxGuests();
+
   const envelopeOverlay = document.getElementById("envelope-overlay");
   const envelope3d = document.getElementById("envelope-3d");
   const openBtn = document.getElementById("open-invitation-btn");
@@ -22,6 +30,8 @@
   const rsvpForm = document.getElementById("rsvp-form");
   const attendanceInputs = document.querySelectorAll('input[name="attendance"]');
   const guestsCountGroup = document.getElementById("guests-count-group");
+  const guestsStepper = document.getElementById("guests-stepper");
+  const guestsLimitHint = document.getElementById("guests-limit-hint");
   const guestNameInput = document.getElementById("guest-name");
   const guestsCountInput = document.getElementById("guests-count");
   const guestsDisplay = document.getElementById("guests-display");
@@ -287,11 +297,29 @@
      5. Guest Stepper & RSVP Form
   ----------------------------------------- */
   function setGuestCount(val) {
-    const clamped = Math.min(8, Math.max(1, Number(val) || 1));
+    const clamped = Math.min(MAX_GUESTS, Math.max(1, Number(val) || 1));
     guestsCountInput.value = String(clamped);
     guestsDisplay.textContent = String(clamped);
     guestsWord.textContent = clamped === 1 ? "persona" : "personas";
+
+    if (stepperMinus) stepperMinus.disabled = clamped <= 1;
+    if (stepperPlus) stepperPlus.disabled = clamped >= MAX_GUESTS;
   }
+
+  function configureGuestLimitUI() {
+    if (MAX_GUESTS === 1) {
+      if (guestsStepper) guestsStepper.classList.add("is-single");
+      if (guestsLimitHint) guestsLimitHint.textContent = "Invitación válida para 1 cupo";
+    } else {
+      if (guestsStepper) guestsStepper.classList.remove("is-single");
+      if (guestsLimitHint) {
+        guestsLimitHint.textContent = `Puedes confirmar hasta ${MAX_GUESTS} personas`;
+      }
+    }
+    setGuestCount(1);
+  }
+
+  configureGuestLimitUI();
 
   stepperMinus.addEventListener("click", () => {
     setGuestCount(Number(guestsCountInput.value) - 1);
@@ -365,7 +393,9 @@
       const saved = JSON.parse(raw);
       if (saved && saved.name) {
         guestNameInput.value = saved.name;
-        setGuestCount(saved.guests || 1);
+        const clampedSavedGuests = Math.min(MAX_GUESTS, Math.max(1, Number(saved.guests) || 1));
+        setGuestCount(clampedSavedGuests);
+        saved.guests = String(clampedSavedGuests);
         guestNoteInput.value = saved.note || "";
         const radio = document.querySelector(`input[name="attendance"][value="${saved.attendance}"]`);
         if (radio) radio.checked = true;

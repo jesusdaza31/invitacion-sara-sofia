@@ -1071,8 +1071,30 @@ body {
   transition: background-color 0.15s ease;
 }
 
-.stepper-btn:hover {
+.stepper-btn:hover:not(:disabled) {
   background: rgba(115, 24, 43, 0.16);
+}
+
+.stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.stepper.is-single {
+  justify-content: center;
+  padding: 12px 14px;
+}
+
+.stepper.is-single .stepper-btn {
+  display: none;
+}
+
+.field-hint {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin: 6px 0 0;
+  text-align: center;
 }
 
 .stepper-readout {
