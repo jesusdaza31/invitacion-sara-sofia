@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Mis XV — Sara Sofía</title>
+  <meta name="description" content="Te invito a celebrar conmigo una noche muy especial en mi Mis XV. Lunes 14 de Diciembre, 7:00 P.M. en Salón de Eventos Chon Cay. Confirma tu asistencia." />
+  <meta name="theme-color" content="#6A1426" />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mis XV — Sara Sofía ✨" />
+  <meta property="og:description" content="Lunes 14 de Diciembre • 7:00 P.M. • Salón de Eventos Chon Cay. Toca para abrir tu invitación y confirmar asistencia." />
+  <meta property="og:image" content="assets/og-preview.jpg" />
+  <meta property="og:locale" content="es_CO" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- FLOATING AUDIO TOGGLE -->
+  <button id="music-toggle-btn" class="music-fab hidden" type="button" aria-label="Activar o pausar música ambiental" aria-pressed="false">
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="music-label">Música</span>
+  </button>
+
+  <!-- INTERACTIVE 3D WAX-SEAL ENVELOPE OVERLAY -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Apertura de invitación">
+    <div class="bokeh-field" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="envelope-stage">
+      <p class="stage-kicker">INVITACIÓN PERSONAL • MIS XV</p>
+
+      <div id="envelope-3d" class="envelope-3d">
+        <!-- Back & Inner Sliding Card -->
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <span class="letter-tag">MIS XV AÑOS</span>
+          <h1 class="letter-script">Sara</h1>
+          <p class="letter-sub">S O F Í A</p>
+          <p class="letter-date">Lunes 14 de Diciembre • 7:00 P.M.</p>
+        </div>
+
+        <!-- Front Pocket Folds -->
+        <div class="env-pocket-left"></div>
+        <div class="env-pocket-right"></div>
+        <div class="env-pocket-bottom"></div>
+
+        <!-- 3D Top Flap -->
+        <div class="env-flap-top"></div>
+
+        <!-- Interactive Wax Seal -->
+        <button id="open-invitation-btn" class="wax-seal-trigger" type="button" aria-label="Tocar sello para abrir la invitación">
+          <span class="wax-ring"></span>
+          <span class="wax-core">
+            <span class="wax-monogram">S·XV</span>
+          </span>
+        </button>
+      </div>
+
+      <p class="stage-hint">Toca el sello para abrir tu invitación</p>
+    </div>
+  </div>
+
+  <!-- MAIN EDITORIAL INVITATION -->
+  <main class="page-shell">
+    <article class="gala-card">
+      <!-- Luxury Filigree Corner Ornaments -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 76V24C4 12.954 12.954 4 24 4H76" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M12 68V26C12 18.268 18.268 12 26 12H68" stroke="#c69f59" stroke-width="0.9"/>
+        <path d="M4 24C14 24 24 14 24 4" stroke="#c69f59" stroke-width="0.9"/>
+        <circle cx="24" cy="24" r="2.2" fill="#c69f59"/>
+      </svg>
+
+      <svg class="corner-ornament corner-tr" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 76V24C4 12.954 12.954 4 24 4H76" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M12 68V26C12 18.268 18.268 12 26 12H68" stroke="#c69f59" stroke-width="0.9"/>
+        <path d="M4 24C14 24 24 14 24 4" stroke="#c69f59" stroke-width="0.9"/>
+        <circle cx="24" cy="24" r="2.2" fill="#c69f59"/>
+      </svg>
+
+      <svg class="corner-ornament corner-bl" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 76V24C4 12.954 12.954 4 24 4H76" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M12 68V26C12 18.268 18.268 12 26 12H68" stroke="#c69f59" stroke-width="0.9"/>
+        <path d="M4 24C14 24 24 14 24 4" stroke="#c69f59" stroke-width="0.9"/>
+        <circle cx="24" cy="24" r="2.2" fill="#c69f59"/>
+      </svg>
+
+      <svg class="corner-ornament corner-br" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 76V24C4 12.954 12.954 4 24 4H76" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M12 68V26C12 18.268 18.268 12 26 12H68" stroke="#c69f59" stroke-width="0.9"/>
+        <path d="M4 24C14 24 24 14 24 4" stroke="#c69f59" stroke-width="0.9"/>
+        <circle cx="24" cy="24" r="2.2" fill="#c69f59"/>
+      </svg>
+
+      <!-- HERO ARCH -->
+      <header class="hero-arch reveal">
+        <span class="pill-edition">Celebración de Quince Años</span>
+        <div class="hero-title-wrap">
+          <h2 class="hero-script">Sara</h2>
+          <p class="hero-subname">S O F Í A</p>
+        </div>
+
+        <p class="hero-lead">
+          Te invita a celebrar conmigo<br />
+          una noche muy especial en mi
+        </p>
+
+        <div class="xv-emblem" aria-label="Mis XV">
+          <span class="xv-tag">MIS</span>
+          <span class="xv-roman">XV</span>
+        </div>
+
+        <div class="date-ribbon">
+          <span>Lunes 14 de Diciembre</span>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <span>7:00 P.M.</span>
+        </div>
+
+        <a href="#rsvp" class="hero-cta-pill">
+          Confirmar asistencia ↓
+        </a>
+      </header>
+
+      <!-- EDITORIAL COUNTDOWN -->
+      <section class="countdown-band reveal" aria-label="Cuenta regresiva">
+        <p class="eyebrow">Cuenta regresiva para el gran día</p>
+        <div class="countdown-strip">
+          <div class="cd-cell">
+            <span id="cd-days" class="cd-val">00</span>
+            <span class="cd-unit">Días</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-cell">
+            <span id="cd-hours" class="cd-val">00</span>
+            <span class="cd-unit">Horas</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-cell">
+            <span id="cd-minutes" class="cd-val">00</span>
+            <span class="cd-unit">Min</span>
+          </div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-cell">
+            <span id="cd-seconds" class="cd-val">00</span>
+            <span class="cd-unit">Seg</span>
+          </div>
+        </div>
+        <p id="countdown-status" class="countdown-status" aria-live="polite"></p>
+      </section>
+
+      <!-- POETIC QUOTE -->
+      <section class="quote-section reveal" aria-label="Mensaje especial">
+        <div class="quote-ornament" aria-hidden="true">✦</div>
+        <blockquote class="editorial-quote">
+          “Será una cena llena de alegría, para compartir este momento tan importante de mi vida. Tu presencia hará de esta noche un recuerdo inolvidable.”
+        </blockquote>
+      </section>
+
+      <!-- INTERACTIVE TIMELINE -->
+      <section class="timeline-section reveal" aria-label="Momentos de la noche">
+        <p class="eyebrow">Itinerario de la Noche</p>
+        <div class="timeline-list">
+          <button class="timeline-item is-active" type="button">
+            <span class="tl-time">7:00 P.M.</span>
+            <span class="tl-info">
+              <strong>Recepción &amp; Bienvenida</strong>
+              <small>Llegada de invitados en Salón Chon Cay</small>
+            </span>
+          </button>
+          <button class="timeline-item" type="button">
+            <span class="tl-time">8:30 P.M.</span>
+            <span class="tl-info">
+              <strong>Brindis &amp; Cena Especial</strong>
+              <small>Momento central junto a Sara Sofía</small>
+            </span>
+          </button>
+          <button class="timeline-item" type="button">
+            <span class="tl-time">10:00 P.M.</span>
+            <span class="tl-info">
+              <strong>Baile &amp; Celebración</strong>
+              <small>Una noche inolvidable en la pista</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VENUE & ACTIONS -->
+      <section id="detalles" class="venue-section reveal" aria-label="Lugar y horario">
+        <div class="venue-card">
+          <div class="venue-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <p class="eyebrow">Recepción &amp; Cena</p>
+          <h2 class="venue-title">Salón de Eventos Chon Cay</h2>
+          <p class="venue-datetime">Lunes 14 de Diciembre • 7:00 P.M.</p>
+
+          <div class="venue-buttons">
+            <button id="add-calendar-btn" class="btn btn-soft" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Agendar fecha
+            </button>
+            <a
+              class="btn btn-burgundy"
+              href="https://www.google.com/maps/search/?api=1&query=Sal%C3%B3n+de+Eventos+Chon+Cay"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              Ver en el mapa
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRESS CODE & PINK RESERVED -->
+      <section id="vestimenta" class="dresscode-section reveal" aria-label="Código de vestimenta">
+        <div class="dresscode-panel">
+          <p class="eyebrow">Código de Vestimenta</p>
+          <h2 class="dresscode-heading">Elegante / Formal</h2>
+
+          <div class="reserved-banner">
+            <div class="reserved-swatch-wrap" aria-hidden="true">
+              <span class="reserved-swatch"></span>
+              <span class="reserved-lock">✕</span>
+            </div>
+            <div class="reserved-text">
+              <p class="reserved-title">Color Rosado Reservado</p>
+              <p class="reserved-desc">
+                El tono <strong>rosado</strong> está reservado exclusivamente para la quinceañera <strong>Sara Sofía</strong>. ¡Gracias por elegir otro color!
+              </p>
+            </div>
+          </div>
+
+          <div class="suggested-palette">
+            <p class="suggested-label">Toca un tono sugerido para inspirarte:</p>
+            <div class="swatch-row" aria-label="Paleta sugerida: Vino, Champán, Azul Noche, Esmeralda, Negro">
+              <button class="swatch-chip" type="button" data-color-name="Vino"><i style="background:#7B1B2E"></i>Vino</button>
+              <button class="swatch-chip" type="button" data-color-name="Champán"><i style="background:#D8B982"></i>Champán</button>
+              <button class="swatch-chip" type="button" data-color-name="Azul Noche"><i style="background:#1F2D4A"></i>Azul</button>
+              <button class="swatch-chip" type="button" data-color-name="Esmeralda"><i style="background:#1D5242"></i>Esmeralda</button>
+              <button class="swatch-chip" type="button" data-color-name="Negro"><i style="background:#1F1B1D"></i>Negro</button>
+            </div>
+            <p id="palette-feedback" class="palette-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE RSVP SECTION -->
+      <section id="rsvp" class="rsvp-section reveal" aria-label="Confirmación de asistencia">
+        <div class="section-header">
+          <div class="heart-ornament" aria-hidden="true">
+            <span></span><i>♡</i><span></span>
+          </div>
+          <h2 class="rsvp-title">Confirma asistencia</h2>
+          <p class="rsvp-desc">
+            Confirma tu lugar directamente aquí para reservar tu mesa en esta noche inolvidable.
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+          <div class="field-block">
+            <span class="field-label">Tu respuesta</span>
+            <div class="segmented-control" role="radiogroup" aria-label="¿Asistirás?">
+              <label class="seg-item">
+                <input type="radio" name="attendance" value="si" checked />
+                <span>¡Sí, asistiré!</span>
+              </label>
+              <label class="seg-item">
+                <input type="radio" name="attendance" value="no" />
+                <span>No podré ir</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="guest-name">Nombre y apellido *</label>
+            <input
+              id="guest-name"
+              name="guestName"
+              type="text"
+              class="input-control"
+              placeholder="Ej. Camila Andrea Pérez"
+              autocomplete="name"
+              required
+            />
+            <span id="name-error" class="field-error" role="alert"></span>
+          </div>
+
+          <div id="guests-count-group" class="field-block">
+            <span class="field-label">Número de personas (incluyéndote)</span>
+            <div class="stepper">
+              <button id="stepper-minus" class="stepper-btn" type="button" aria-label="Disminuir personas">−</button>
+              <div class="stepper-readout">
+                <span id="guests-display">1</span>
+                <span id="guests-word">persona</span>
+              </div>
+              <button id="stepper-plus" class="stepper-btn" type="button" aria-label="Aumentar personas">+</button>
+              <input id="guests-count" type="hidden" name="guestsCount" value="1" />
+            </div>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="guest-note">Dedicatoria para Sara Sofía (opcional)</label>
+            <textarea
+              id="guest-note"
+              name="guestNote"
+              class="input-control textarea-control"
+              rows="3"
+              placeholder="Déjale un lindo mensaje de cumpleaños..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-burgundy btn-block">
+            Confirmar en la página
+          </button>
+        </form>
+
+        <!-- DIGITAL GALA PASS CONFIRMATION -->
+        <div id="rsvp-confirmed-card" class="digital-pass hidden" aria-live="polite">
+          <div class="pass-top">
+            <span class="pass-badge">✓ Confirmado</span>
+            <span class="pass-event">MIS XV • SARA SOFÍA</span>
+          </div>
+          <div class="pass-body">
+            <h3 id="confirmed-title" class="pass-title">¡Asistencia Confirmada!</h3>
+            <p id="confirmed-summary" class="pass-summary"></p>
+            <p id="confirmed-note-preview" class="pass-quote hidden"></p>
+            <div class="pass-details-grid">
+              <div>
+                <small>FECHA</small>
+                <strong>14 Dic • 7:00 PM</strong>
+              </div>
+              <div>
+                <small>LUGAR</small>
+                <strong>Chon Cay</strong>
+              </div>
+              <div>
+                <small>RESERVADO</small>
+                <strong>No usar rosado</strong>
+              </div>
+            </div>
+          </div>
+          <div class="pass-footer">
+            <a
+              id="whatsapp-send-btn"
+              class="btn btn-whatsapp btn-block"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.484.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z"/>
+              </svg>
+              Enviar confirmación por WhatsApp
+            </a>
+            <button id="edit-rsvp-btn" class="btn-link" type="button">
+              Editar mi respuesta
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="gala-footer">
+        <p class="footer-script">Sara Sofía</p>
+        <p class="footer-sub">MIS XV • LUNES 14 DE DICIEMBRE • CHON CAY</p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- STICKY BOTTOM QUICK NAV -->
+  <nav class="floating-nav" aria-label="Navegación rápida">
+    <a href="#detalles">Lugar</a>
+    <a href="#vestimenta">Vestimenta</a>
+    <a href="#rsvp" class="nav-highlight">Confirmar</a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
