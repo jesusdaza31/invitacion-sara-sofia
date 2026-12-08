@@ -1,15 +1,7 @@
 (() => {
   const WHATSAPP_NUMBER = "573007090484";
   const EVENT_DATE_ISO = "2026-12-14T19:00:00-05:00";
-  const STORAGE_KEY = "sara_sofia_xv_rsvp_v2";
-
-  function resolveMaxGuests() {
-    const inv = new URLSearchParams(window.location.search).get("inv");
-    if (inv === "gala") return 2;
-    if (inv === "vip") return 4;
-    return 1;
-  }
-  const MAX_GUESTS = resolveMaxGuests();
+  const STORAGE_KEY = "sara_sofia_xv_rsvp_v3";
 
   const envelopeOverlay = document.getElementById("envelope-overlay");
   const envelope3d = document.getElementById("envelope-3d");
@@ -28,16 +20,7 @@
   const paletteFeedback = document.getElementById("palette-feedback");
 
   const rsvpForm = document.getElementById("rsvp-form");
-  const attendanceInputs = document.querySelectorAll('input[name="attendance"]');
-  const guestsCountGroup = document.getElementById("guests-count-group");
-  const guestsStepper = document.getElementById("guests-stepper");
-  const guestsLimitHint = document.getElementById("guests-limit-hint");
   const guestNameInput = document.getElementById("guest-name");
-  const guestsCountInput = document.getElementById("guests-count");
-  const guestsDisplay = document.getElementById("guests-display");
-  const guestsWord = document.getElementById("guests-word");
-  const stepperMinus = document.getElementById("stepper-minus");
-  const stepperPlus = document.getElementById("stepper-plus");
   const guestNoteInput = document.getElementById("guest-note");
   const nameError = document.getElementById("name-error");
 
@@ -338,54 +321,12 @@
   }
 
   /* -----------------------------------------
-     5. Guest Stepper & RSVP Form
+     5. RSVP Form
   ----------------------------------------- */
-  function setGuestCount(val) {
-    const clamped = Math.min(MAX_GUESTS, Math.max(1, Number(val) || 1));
-    guestsCountInput.value = String(clamped);
-    guestsDisplay.textContent = String(clamped);
-    guestsWord.textContent = clamped === 1 ? "persona" : "personas";
-
-    if (stepperMinus) stepperMinus.disabled = clamped <= 1;
-    if (stepperPlus) stepperPlus.disabled = clamped >= MAX_GUESTS;
-  }
-
-  function configureGuestLimitUI() {
-    if (MAX_GUESTS === 1) {
-      if (guestsStepper) guestsStepper.classList.add("is-single");
-      if (guestsLimitHint) guestsLimitHint.textContent = "Invitación válida para 1 cupo";
-    } else {
-      if (guestsStepper) guestsStepper.classList.remove("is-single");
-      if (guestsLimitHint) {
-        guestsLimitHint.textContent = `Puedes confirmar hasta ${MAX_GUESTS} personas`;
-      }
-    }
-    setGuestCount(1);
-  }
-
-  configureGuestLimitUI();
-
-  stepperMinus.addEventListener("click", () => {
-    setGuestCount(Number(guestsCountInput.value) - 1);
-  });
-
-  stepperPlus.addEventListener("click", () => {
-    setGuestCount(Number(guestsCountInput.value) + 1);
-  });
-
   function getSelectedAttendance() {
     const checked = document.querySelector('input[name="attendance"]:checked');
     return checked ? checked.value : "si";
   }
-
-  function syncGuestCountVisibility() {
-    const isAttending = getSelectedAttendance() === "si";
-    guestsCountGroup.classList.toggle("hidden", !isAttending);
-  }
-
-  attendanceInputs.forEach((input) => {
-    input.addEventListener("change", syncGuestCountVisibility);
-  });
 
   function buildWhatsAppUrl(data) {
     const lines = [
@@ -393,7 +334,7 @@
       "",
       `👤 *Nombre:* ${data.name}`,
       data.attendance === "si"
-        ? `✅ *Asistencia:* ¡Sí, asistiré! (${data.guests} ${Number(data.guests) === 1 ? "persona" : "personas"})`
+        ? "✅ *Asistencia:* ¡Sí, asistiré!"
         : "❌ *Asistencia:* No podré asistir",
     ];
 
@@ -411,9 +352,7 @@
 
     if (data.attendance === "si") {
       confirmedTitle.textContent = "¡Asistencia Confirmada!";
-      confirmedSummary.textContent = `Gracias, ${data.name}. Tu pase para ${data.guests} ${
-        Number(data.guests) === 1 ? "persona" : "personas"
-      } quedó registrado. ¡Te esperamos!`;
+      confirmedSummary.textContent = `Gracias, ${data.name}. Tu asistencia quedó registrada. ¡Te esperamos!`;
       if (celebrate) launchConfetti();
     } else {
       confirmedTitle.textContent = "Respuesta Registrada";
@@ -437,13 +376,9 @@
       const saved = JSON.parse(raw);
       if (saved && saved.name) {
         guestNameInput.value = saved.name;
-        const clampedSavedGuests = Math.min(MAX_GUESTS, Math.max(1, Number(saved.guests) || 1));
-        setGuestCount(clampedSavedGuests);
-        saved.guests = String(clampedSavedGuests);
         guestNoteInput.value = saved.note || "";
         const radio = document.querySelector(`input[name="attendance"][value="${saved.attendance}"]`);
         if (radio) radio.checked = true;
-        syncGuestCountVisibility();
         showConfirmedState(saved, false);
       }
     } catch {
@@ -466,7 +401,6 @@
     const data = {
       name,
       attendance,
-      guests: attendance === "si" ? guestsCountInput.value : "0",
       note: guestNoteInput.value.trim(),
       updatedAt: new Date().toISOString(),
     };
