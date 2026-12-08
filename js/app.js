@@ -16,7 +16,6 @@
   const cdStatus = document.getElementById("countdown-status");
 
   const addCalendarBtn = document.getElementById("add-calendar-btn");
-  const timelineItems = document.querySelectorAll(".timeline-item");
   const swatchChips = document.querySelectorAll(".swatch-chip");
   const paletteFeedback = document.getElementById("palette-feedback");
 
@@ -207,15 +206,8 @@
   setupRevealObserver();
 
   /* -----------------------------------------
-     2. Interactive Timeline & Color Chips
+     2. Interactive Color Chips
   ----------------------------------------- */
-  timelineItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      timelineItems.forEach((el) => el.classList.remove("is-active"));
-      item.classList.add("is-active");
-    });
-  });
-
   swatchChips.forEach((chip) => {
     chip.addEventListener("click", () => {
       swatchChips.forEach((el) => el.classList.remove("is-selected"));
