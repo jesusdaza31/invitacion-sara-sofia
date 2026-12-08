@@ -455,23 +455,104 @@ body {
   }
 }
 
-/* Dynamic Scroll Reveal */
+/* Dynamic Luxury Scroll Animations */
 .reveal {
   position: relative;
   z-index: 1;
   opacity: 0;
-  transform: translateY(28px) scale(0.975);
+  transform: perspective(950px) translateY(34px) rotateX(6deg) scale(0.965);
+  transform-origin: center top;
   filter: blur(2px);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.75s ease;
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: perspective(950px) translateY(0) rotateX(0deg) scale(1);
   filter: blur(0);
+}
+
+/* Foil Gold Shimmer Sweep on Luxury Cards */
+.venue-card,
+.dresscode-panel,
+.rsvp-form {
+  position: relative;
+  overflow: hidden;
+}
+
+.venue-card::after,
+.dresscode-panel::after,
+.rsvp-form::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -120%;
+  width: 65%;
+  height: 160%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(243, 217, 165, 0.28) 50%,
+    rgba(255, 255, 255, 0.05) 65%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+.reveal.visible .venue-card::after,
+.reveal.visible .dresscode-panel::after,
+.reveal.visible .rsvp-form::after {
+  animation: foilSweep 1.35s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes foilSweep {
+  from { left: -120%; }
+  to { left: 150%; }
+}
+
+/* Expanding Heart Divider */
+.reveal .heart-ornament span {
+  transform: scaleX(0);
+  transition: transform 0.9s 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible .heart-ornament span {
+  transform: scaleX(1);
+}
+
+.reveal.visible .heart-ornament i {
+  animation: heartBloom 0.9s 0.3s ease backwards;
+}
+
+@keyframes heartBloom {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Pink Reserved Halo Pulse */
+.reveal.visible .reserved-swatch-wrap {
+  animation: haloPulse 2.4s 0.4s ease-in-out infinite;
+}
+
+@keyframes haloPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 130, 150, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(217, 130, 150, 0); }
+}
+
+/* Active Floating Nav Link */
+.floating-nav a {
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.floating-nav a.is-current {
+  background: rgba(115, 24, 43, 0.12);
+  color: var(--burgundy);
 }
 
 .reveal.visible .cd-cell {

@@ -176,6 +176,11 @@
   ----------------------------------------- */
   const scrollProgress = document.getElementById("scroll-progress");
   const cornerOrnaments = document.querySelectorAll(".corner-ornament");
+  const heroArch = document.querySelector(".hero-arch");
+  const navLinks = document.querySelectorAll(".floating-nav a");
+  const trackedSections = ["detalles", "vestimenta", "rsvp"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
 
   function setupRevealObserver() {
     const observer = new IntersectionObserver(
@@ -202,11 +207,29 @@
       const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       if (scrollProgress) scrollProgress.style.width = `${progress}%`;
 
-      const shift = Math.min(18, window.scrollY * 0.025);
+      const shift = Math.min(20, window.scrollY * 0.028);
       cornerOrnaments.forEach((el, idx) => {
         const dir = idx < 2 ? 1 : -1;
         el.style.marginTop = `${dir * shift}px`;
       });
+
+      if (heroArch && heroArch.classList.contains("visible")) {
+        const heroFade = Math.max(0.86, 1 - window.scrollY * 0.00028);
+        heroArch.style.transform = `scale(${heroFade})`;
+      }
+
+      const midScreen = window.scrollY + window.innerHeight * 0.45;
+      let activeId = "";
+      trackedSections.forEach((sec) => {
+        if (sec.offsetTop <= midScreen) activeId = sec.id;
+      });
+      navLinks.forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!link.classList.contains("nav-highlight")) {
+          link.classList.toggle("is-current", href === `#${activeId}`);
+        }
+      });
+
       scrollTicking = false;
     });
   }
