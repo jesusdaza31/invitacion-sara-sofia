@@ -357,6 +357,9 @@
     }
 
     showConfirmedState(data, true);
+
+    const waUrl = buildWhatsAppUrl(data);
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
   guestNameInput.addEventListener("input", () => {
