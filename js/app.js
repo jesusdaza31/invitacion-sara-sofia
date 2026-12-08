@@ -40,16 +40,22 @@
   const editRsvpBtn = document.getElementById("edit-rsvp-btn");
 
   /* -----------------------------------------
-     0. Gentle Web Audio Chime & Ambient Waltz
+     0. Warm, Relaxing & Audible Ambient Music
   ----------------------------------------- */
   let audioCtx = null;
+  let masterGain = null;
   let musicInterval = null;
   let isMusicPlaying = false;
 
   function ensureAudioContext() {
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
+      if (Ctx) {
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
     }
     if (audioCtx && audioCtx.state === "suspended") {
       audioCtx.resume().catch(() => {});
@@ -57,51 +63,99 @@
     return audioCtx;
   }
 
-  function playNote(freq, duration = 1.2, volume = 0.045, delay = 0) {
+  function playWarmNote(freq, duration = 2.8, volume = 0.14, delay = 0) {
     const ctx = ensureAudioContext();
-    if (!ctx) return;
+    if (!ctx || !masterGain) return;
+
     const start = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
+    const harmonic = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
-    osc.type = "sine";
+
+    osc.type = "triangle";
     osc.frequency.setValueAtTime(freq, start);
+
+    harmonic.type = "sine";
+    harmonic.frequency.setValueAtTime(freq * 2, start);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1100, start);
+    filter.Q.setValueAtTime(0.7, start);
+
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.06);
+    gain.gain.linearRampToValueAtTime(volume, start + 0.22);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+
+    const harmGain = ctx.createGain();
+    harmGain.gain.setValueAtTime(0.22, start);
+
+    osc.connect(filter);
+    harmonic.connect(harmGain);
+    harmGain.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+
     osc.start(start);
-    osc.stop(start + duration + 0.05);
+    harmonic.start(start);
+    osc.stop(start + duration + 0.08);
+    harmonic.stop(start + duration + 0.08);
   }
 
   function playOpenChime() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-      playNote(freq, 1.4, 0.04, i * 0.09);
+    [349.23, 440.0, 523.25, 659.25].forEach((freq, i) => {
+      playWarmNote(freq, 2.2, 0.14, i * 0.1);
     });
+  }
+
+  // Dreamy Fmaj7 -> Dm7 -> Bbmaj7 -> C6 relaxing progression
+  const CHORD_PROGRESSION = [
+    [174.61, 261.63, 329.63, 440.0],
+    [146.83, 220.0, 261.63, 349.23],
+    [116.54, 174.61, 220.0, 293.66],
+    [130.81, 196.0, 220.0, 329.63],
+  ];
+  let chordStep = 0;
+
+  function playNextRelaxingBar() {
+    const chord = CHORD_PROGRESSION[chordStep % CHORD_PROGRESSION.length];
+    chord.forEach((freq, idx) => {
+      const vol = idx === 0 ? 0.16 : 0.11;
+      playWarmNote(freq, 3.2, vol, idx * 0.28);
+    });
+    chordStep += 1;
+  }
+
+  function startAmbientMusic() {
+    if (isMusicPlaying) return;
+    ensureAudioContext();
+    chordStep = 0;
+    playNextRelaxingBar();
+    musicInterval = setInterval(playNextRelaxingBar, 2400);
+    isMusicPlaying = true;
+    if (musicBtn) {
+      musicBtn.classList.add("is-playing");
+      musicBtn.setAttribute("aria-pressed", "true");
+    }
+  }
+
+  function stopAmbientMusic() {
+    if (!isMusicPlaying) return;
+    clearInterval(musicInterval);
+    musicInterval = null;
+    isMusicPlaying = false;
+    if (musicBtn) {
+      musicBtn.classList.remove("is-playing");
+      musicBtn.setAttribute("aria-pressed", "false");
+    }
   }
 
   function toggleAmbientMusic() {
     if (isMusicPlaying) {
-      clearInterval(musicInterval);
-      musicInterval = null;
-      isMusicPlaying = false;
-      musicBtn.classList.remove("is-playing");
-      musicBtn.setAttribute("aria-pressed", "false");
-      return;
+      stopAmbientMusic();
+    } else {
+      startAmbientMusic();
     }
-
-    ensureAudioContext();
-    const melody = [392.0, 493.88, 587.33, 659.25, 587.33, 493.88, 440.0, 523.25, 659.25, 587.33];
-    let step = 0;
-    playNote(melody[0], 1.5, 0.03, 0);
-    musicInterval = setInterval(() => {
-      step = (step + 1) % melody.length;
-      playNote(melody[step], 1.5, 0.03, 0);
-    }, 650);
-
-    isMusicPlaying = true;
-    musicBtn.classList.add("is-playing");
-    musicBtn.setAttribute("aria-pressed", "true");
   }
 
   if (musicBtn) {
@@ -131,6 +185,7 @@
     if (envelope3d.classList.contains("opening")) return;
     envelope3d.classList.add("opening");
     playOpenChime();
+    setTimeout(startAmbientMusic, 650);
 
     setTimeout(() => {
       envelopeOverlay.classList.add("is-open");
